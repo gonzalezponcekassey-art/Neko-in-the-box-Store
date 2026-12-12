@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neko In the Box ♡ Tienda Kawaii</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #f7a9c4;
+  --pink-light: #fff0f5;
+  --pink-dark: #e77da5;
+  --purple: #d9c8f5;
+  --cream: #fffaf5;
+  --text: #594552;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* NAVBAR */
+
+nav {
+  background: rgba(255,255,255,.95);
+  padding: 16px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 15px #e7b7c522;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  color: var(--pink-dark);
+}
+
+.logo span { color: var(--text); }
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.nav-links a:hover { color: var(--pink-dark); }
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 25px;
+  color: var(--pink-dark);
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 590px;
+  padding: 75px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background:
+    radial-gradient(circle at 85% 15%, #ffffff 0 7%, transparent 8%),
+    linear-gradient(135deg, #ffe5ef, #f7eaff 65%, #fff4e9);
+  overflow: hidden;
+}
+
+.hero-content { max-width: 550px; }
+
+.tag {
+  display: inline-block;
+  padding: 9px 18px;
+  background: white;
+  color: var(--pink-dark);
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1.05;
+  font-weight: 900;
+  margin-bottom: 20px;
+}
+
+.hero h1 span { color: var(--pink-dark); }
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.hero-image {
+  width: min(420px, 42%);
+  min-height: 350px;
+  background: #ffffffaa;
+  border: 7px solid white;
+  border-radius: 48% 48% 40% 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 150px;
+  box-shadow: 0 20px 50px #d99ab944;
+  transform: rotate(3deg);
+}
+
+.btn {
+  display: inline-block;
+  background: var(--pink-dark);
+  color: white;
+  padding: 15px 30px;
+  border-radius: 30px;
+  font-weight: 900;
+  transition: .25s;
+  box-shadow: 0 7px 18px #e77da544;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  background: #d96391;
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--pink-dark);
+  margin-left: 10px;
+}
+
+/* DECORATION */
+
+.marquee {
+  background: var(--pink-dark);
+  color: white;
+  text-align: center;
+  padding: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* SECTIONS */
+
+section { padding: 80px 8%; }
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title small {
+  color: var(--pink-dark);
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.section-title h2 {
+  font-size: 36px;
+  margin-top: 10px;
+}
+
+.section-title p {
+  margin-top: 10px;
+  color: #927b88;
+}
+
+/* CATEGORIES */
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.category {
+  background: white;
+  padding: 35px 20px;
+  border-radius: 25px;
+  text-align: center;
+  border: 2px solid #fbe0eb;
+  transition: .3s;
+}
+
+.category:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 30px #e5a9c533;
+}
+
+.category .emoji { font-size: 55px; }
+.category h3 { margin: 15px 0 8px; }
+.category p { color: #927b88; font-size: 14px; }
+
+/* PRODUCTS */
+
+.products-section { background: #fff0f5; }
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.product {
+  background: white;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 7px 25px #d99ab922;
+  transition: .3s;
+}
+
+.product:hover { transform: translateY(-6px); }
+
+.product-image {
+  height: 230px;
+  background: linear-gradient(140deg, #ffe1ec, #e9ddff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 85px;
+}
+
+.product-info { padding: 22px; }
+
+.product-info h3 { margin-bottom: 8px; }
+
+.product-info p {
+  color: #9a8491;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.price {
+  color: var(--pink-dark);
+  font-size: 21px;
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.product .btn {
+  display: block;
+  text-align: center;
+  padding: 12px;
+}
+
+/* ABOUT */
+
+.about {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+}
+
+.about-art {
+  font-size: 140px;
+  background: #f7eaff;
+  border-radius: 40px;
+  padding: 40px;
+}
+
+.about-text { max-width: 550px; }
+
+.about-text h2 {
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  line-height: 1.9;
+  color: #897481;
+  margin-bottom: 15px;
+}
+
+/* NEWSLETTER */
+
+.newsletter {
+  background: linear-gradient(120deg, #f6b4ce, #d9c8f5);
+  text-align: center;
+  color: white;
+  border-radius: 35px;
+  margin: 20px 8% 80px;
+  padding: 55px 20px;
+}
+
+.newsletter h2 { font-size: 32px; }
+.newsletter p { margin: 12px 0 25px; }
+
+.newsletter a {
+  display: inline-block;
+  background: white;
+  color: var(--pink-dark);
+  padding: 13px 25px;
+  border-radius: 25px;
+  font-weight: 900;
+}
+
+/* FOOTER */
+
+footer {
+  background: #594552;
+  color: white;
+  padding: 45px 8%;
+  text-align: center;
+}
+
+footer .logo { margin-bottom: 15px; }
+footer p { color: #eadbe4; font-size: 14px; }
+
+.socials {
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-weight: 700;
+}
+
+footer small { color: #cbb9c5; }
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+  .menu-btn { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    background: white;
+    flex-direction: column;
+    padding: 25px;
+    text-align: center;
+  }
+
+  .nav-links.active { display: flex; }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 65px 7%;
+  }
+
+  .hero-image {
+    width: 85%;
+    min-height: 250px;
+    font-size: 110px;
+  }
+
+  .categories, .products {
+    grid-template-columns: 1fr;
+  }
+
+  .about {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-art { font-size: 100px; }
+
+  .hero h1 { font-size: 48px; }
+
+  section { padding: 60px 7%; }
+
+  .btn-secondary {
+    margin: 12px 0 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#" class="logo">🐱 Neko <span>In the Box</span></a>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#">Inicio</a>
+    <a href="#categorias">Categorías</a>
+    <a href="#productos">Productos</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="https://instagram.com/" target="_blank">Instagram</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <span class="tag">🌸 KAWAII • JAPANESE INSPIRED • CUTE</span>
+
+    <h1>Un mundo de ternura en <span>cada caja.</span> ♡</h1>
+
+    <p>
+      ¡Bienvenida a Neko In the Box!
+      Descubre un universo lleno de cositas kawaii,
+      detalles adorables y magia japonesa.
+      Tu próximo objeto favorito está aquí. 🎀
+    </p>
+
+    <a href="#productos" class="btn">Descubrir tienda ♡</a>
+    <a href="#nosotros" class="btn btn-secondary">Nuestra historia</a>
+  </div>
+
+  <div class="hero-image">🐱🎀</div>
+</header>
+
+<div class="marquee">
+  ♡ かわいい KAWAII WORLD ♡ HECHO CON AMOR ♡ BIENVENIDA A NEKO IN THE BOX ♡
+</div>
+
+<section id="categorias">
+  <div class="section-title">
+    <small>EXPLORE OUR WORLD</small>
+    <h2>¿Qué estás buscando? 🌸</h2>
+    <p>Pequeños detalles que hacen grandes sonrisas.</p>
+  </div>
+
+  <div class="categories">
+    <div class="category">
+      <div class="emoji">🎀</div>
+      <h3>Accesorios</h3>
+      <p>Detalles adorables para tu día a día.</p>
+    </div>
+
+    <div class="category">
+      <div class="emoji">🐱</div>
+      <h3>Mundo Neko</h3>
+      <p>Todo lo que un amante de los gatitos necesita.</p>
+    </div>
+
+    <div class="category">
+      <div class="emoji">🌸</div>
+      <h3>Kawaii Collection</h3>
+      <p>Una dosis extra de ternura japonesa.</p>
+    </div>
+  </div>
+</section>
+
+<section class="products-section" id="productos">
+  <div class="section-title">
+    <small>OUR CUTE COLLECTION</small>
+    <h2>Favoritos de Neko ♡</h2>
+    <p>Encuentra algo que te haga sonreír.</p>
+  </div>
+
+  <div class="products">
+
+    <article class="product">
+      <div class="product-image">🐱</div>
+      <div class="product-info">
+        <h3>Producto Neko #01</h3>
+        <p>Un detalle adorable para tu colección.</p>
+        <div class="price">$199 MXN</div>
+        <a href="https://TU-TIENDA.myshopify.com/" class="btn">
+          Comprar ahora ♡
+        </a>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="product-image">🎀</div>
+      <div class="product-info">
+        <h3>Producto Kawaii #02</h3>
+        <p>Un toque de ternura para todos los días.</p>
+        <div class="price">$249 MXN</div>
+        <a href="https://TU-TIENDA.myshopify.com/" class="btn">
+          Comprar ahora ♡
+        </a>
+      </div>
+    </article>
+
+    <article class="product">
+      <div class="product-image">🌸</div>
+      <div class="product-info">
+        <h3>Producto Sakura #03</h3>
+        <p>Inspirado en la magia de Japón.</p>
+        <div class="price">$299 MXN</div>
+        <a href="https://TU-TIENDA.myshopify.com/" class="btn">
+          Comprar ahora ♡
+        </a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="about" id="nosotros">
+  <div class="about-art">🐈‍⬛🌸</div>
+
+  <div class="about-text">
+    <small style="color:#e77da5;font-weight:900;letter-spacing:3px;">
+      いらっしゃいませ
+    </small>
+
+    <h2>Un pequeño universo llamado Neko ♡</h2>
+
+    <p>
+      Neko In the Box nace para todas las personas
+      que aman las cosas bonitas, la estética japonesa
+      y los pequeños detalles que alegran el corazón.
+    </p>
+
+    <p>
+      Queremos que cada visita a nuestra tienda
+      sea como abrir una cajita llena de sorpresas,
+      ternura y felicidad.
+    </p>
+
+    <a href="#productos" class="btn">Conoce la colección</a>
+  </div>
+</section>
+
+<div class="newsletter">
+  <h2>♡ Welcome to the Neko Club ♡</h2>
+  <p>¡Tu dosis de kawaii comienza aquí!</p>
+  <a href="https://instagram.com/" target="_blank">
+    Síguenos en Instagram 🎀
+  </a>
+</div>
+
+<footer>
+  <div class="logo">🐱 Neko In the Box</div>
+  <p>Unbox happiness, one cute thing at a time. ♡</p>
+
+  <div class="socials">
+    <a href="https://instagram.com/" target="_blank">Instagram</a>
+    <a href="https://tiktok.com/" target="_blank">TikTok</a>
+    <a href="https://TU-TIENDA.myshopify.com/" target="_blank">Shopify</a>
+  </div>
+
+  <small>© 2026 Neko In the Box. Todos los derechos reservados. 🌸</small>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
